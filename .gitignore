@@ -1,0 +1,4 @@
+# Only the combined app is deployed. index.html holds every template.
+*
+!.gitignore
+!index.html
