@@ -203,6 +203,113 @@
   #pace small[hidden] { display: none; }
   #export-note { color: #ffd66b; }
   canvas#stage { touch-action: pan-y; }
+  main:has(#v-editor:not([hidden])) #pace { display: none; }
+  main:has(#v-editor:not([hidden])) { max-width: 760px; }
+  .vs { --vs-h: min(54vh, 600px); --card: #171b26; --raise: #232a3b; --line: #2a3144; --dim: #8e97ad; --accent: #ffd23f; --violet: #8b6cff; --teal: #2dd4bf;
+    color: #eef1f7; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .vs button, .vs .vs-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600; color: inherit;
+    background: var(--raise); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; transition: background .15s, transform .1s, opacity .15s; }
+  .vs button:hover:not(:disabled), .vs .vs-chip:hover { background: #2d3549; }
+  .vs button:active:not(:disabled), .vs .vs-chip:active { transform: scale(.96); }
+  .vs button:disabled { opacity: .35; cursor: default; }
+  .vs-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .vs .vs-ghost { background: transparent; color: var(--dim); padding: 8px 6px; }
+  .vs .vs-ghost:hover:not(:disabled) { background: transparent; color: #fff; }
+  .vs .vs-cta { background: linear-gradient(135deg, #ffe066, #ffad1f); color: #241a00; padding: 10px 20px; box-shadow: 0 6px 22px #ffad1f30; }
+  .vs .vs-cta:hover:not(:disabled) { background: linear-gradient(135deg, #ffe680, #ffbb3d); }
+  .vs .vs-big { font-size: 17px; padding: 14px 26px; }
+  .vs-seg { display: inline-flex; background: #10131b; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .vs .vs-seg button { background: transparent; color: var(--dim); padding: 7px 14px; }
+  .vs .vs-seg button.on { background: var(--raise); color: #fff; box-shadow: 0 1px 3px #0009; }
+  .vs-stage { position: relative; display: grid; place-items: center; padding: 14px; min-height: 220px; border-radius: 22px; border: 1px solid #1f2535;
+    background: radial-gradient(120% 90% at 50% 0%, #1b2132 0%, #0c0f16 70%); }
+  .vs-frame { position: relative; max-width: 100%; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 18px 50px #000c, 0 0 0 1px #ffffff12; }
+  #v-view { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .vs-frame.moving #v-view { cursor: grabbing; }
+  .vs-grid { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .vs-grid::before, .vs-grid::after { content: ''; position: absolute; border: 1px solid #ffffff66; }
+  .vs-grid::before { top: -2px; bottom: -2px; left: 33.33%; right: 33.33%; border-top: 0; border-bottom: 0; }
+  .vs-grid::after { left: -2px; right: -2px; top: 33.33%; bottom: 33.33%; border-left: 0; border-right: 0; }
+  .vs-frame.moving .vs-grid { opacity: 1; }
+  .vs-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
+  .vs-empty p, .vs-music-empty p { margin: 0; max-width: 280px; color: var(--dim); font-size: 14px; }
+  .vs-busy { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 16px; text-align: center;
+    font-weight: 600; border-radius: 22px; background: #0b0d12cc; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .vs-meter { width: 220px; height: 6px; border-radius: 6px; background: #ffffff1a; overflow: hidden; }
+  .vs-meter i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), #ff8a00); transition: width .2s; }
+  .vs-transport { display: flex; align-items: center; gap: 10px; margin: 12px 2px 10px; flex-wrap: wrap; }
+  .vs .vs-round { flex: none; width: 48px; height: 48px; padding: 0; background: #fff; color: #0b0d12; }
+  .vs .vs-round:hover:not(:disabled) { background: #e6e9f0; }
+  .vs-round svg { width: 22px; height: 22px; fill: currentColor; }
+  .vs-time { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .vs-time span { color: var(--dim); font-weight: 500; }
+  .vs-spacer { flex: 1; }
+  .vs-timeline { padding: 8px 10px; border-radius: 16px; background: var(--card); border: 1px solid #1f2535; }
+  #v-line { display: block; width: 100%; height: 90px; touch-action: pan-y; cursor: pointer; }
+  .vs-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 8px; }
+  .vs .vs-tabs button { background: transparent; color: var(--dim); border-radius: 12px; padding: 10px 4px; }
+  .vs .vs-tabs button.on { background: var(--card); color: #fff; box-shadow: inset 0 -2px 0 var(--accent); }
+  .vs-panel { padding: 14px 16px; border-radius: 18px; background: var(--card); border: 1px solid #1f2535; }
+  .vs-head, .vs-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .vs-row { margin: 10px 0; }
+  .vs-head { margin-bottom: 16px; }
+  .vs-head strong { max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vs-dim { color: var(--dim); font-size: 13px; font-weight: 500; }
+  .vs-label { min-width: 64px; color: var(--dim); font-size: 13px; }
+  .vs .vs-icon { width: 36px; height: 36px; padding: 0; }
+  .vs .vs-danger:hover:not(:disabled) { background: #ff5d6c33; color: #ff8590; }
+  .vs input[type=range] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+  .vs-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+  .vs-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  .vs-range { position: relative; height: 60px; margin: 6px 18px; touch-action: none; cursor: pointer; }
+  .vs-range canvas { display: block; width: 100%; height: 100%; border-radius: 8px; background: #0f1219; }
+  #v-cutter { height: 96px; }
+  .vs-shade { position: absolute; top: 0; bottom: 0; background: #0b0d12bb; pointer-events: none; }
+  .vs-shade.l { left: 0; border-radius: 8px 0 0 8px; }
+  .vs-shade.r { right: 0; border-radius: 0 8px 8px 0; }
+  .vs-window { position: absolute; top: -3px; bottom: -3px; box-sizing: border-box; border-top: 3px solid var(--accent); border-bottom: 3px solid var(--accent); pointer-events: none; }
+  .vs-grip { position: absolute; top: -3px; bottom: -3px; width: 18px; background: var(--accent); pointer-events: auto; cursor: ew-resize; }
+  .vs-grip.l { left: -18px; border-radius: 9px 0 0 9px; }
+  .vs-grip.r { right: -18px; border-radius: 0 9px 9px 0; }
+  .vs-grip::after { content: ''; position: absolute; left: 7px; top: 50%; width: 4px; height: 18px; margin-top: -9px; border-radius: 2px; background: #4a3800; }
+  .vs-grip::before { content: ''; position: absolute; inset: -6px -10px; }
+  .vs-needle { position: absolute; top: -7px; bottom: -7px; width: 2px; margin-left: -1px; border-radius: 2px; background: #fff; box-shadow: 0 0 6px #000; pointer-events: none; }
+  .vs-read { display: flex; justify-content: space-between; gap: 6px; margin-top: 14px; color: var(--dim); font-size: 13px; }
+  .vs-read > span { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  .vs-read b { margin: 0 3px; color: #fff; font-variant-numeric: tabular-nums; }
+  .vs .vs-nudge { padding: 4px 9px; background: transparent; color: var(--dim); font-size: 15px; }
+  .vs-tip { margin: 12px 0 0; color: var(--dim); font-size: 13px; }
+  .vs-sub { margin: 4px 0 8px; font-weight: 700; }
+  .vs-sub .vs-dim { margin-left: 8px; }
+  .vs-sep { height: 1px; margin: 16px 0; background: var(--line); }
+  .vs-wave { position: relative; height: 54px; margin-top: 6px; border-radius: 10px; background: #0f1219; overflow: hidden; touch-action: none; cursor: grab; }
+  .vs-wave canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+  .vs-slot { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 2px solid var(--violet); border-radius: 10px; background: #8b6cff2e; }
+  #v-own-wave .vs-slot { border-color: var(--teal); background: #2dd4bf26; }
+  .vs-done { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 8px 8px 16px; border-radius: 16px; background: linear-gradient(135deg, #10291c, #0f1f18); border: 1px solid #1f5c3a; font-weight: 600; }
+  .vs-done a { padding: 10px 18px; border-radius: 999px; background: #22c55e; color: #04130a; font-weight: 700; text-decoration: none; }
+  .vs-toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translateX(-50%); max-width: min(90vw, 520px); padding: 11px 18px; border-radius: 999px;
+    background: #1f2433f0; box-shadow: 0 10px 30px #0009; font-size: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .vs-music-empty { display: grid; justify-items: center; gap: 14px; padding: 56px 16px; text-align: center; border-radius: 22px; border: 1px dashed #2f3750;
+    background: radial-gradient(120% 90% at 50% 0%, #1b2132 0%, #0c0f16 70%); }
+  .vs.vs-none .vs-transport, .vs.vs-none .vs-timeline, .vs.vs-none .vs-tabs, .vs.vs-none #v-video .vs-panel { display: none; }
+  .vs[data-mode=music] #v-export { visibility: hidden; }
+  @media (max-width: 520px) {
+    body:has(#v-editor:not([hidden])) { padding: 10px; }
+    .vs { --vs-h: 46svh; }
+    .vs-stage { padding: 8px; border-radius: 18px; }
+    .vs .vs-seg button { padding: 7px 11px; }
+    .vs .vs-cta { padding: 10px 16px; }
+    .vs-panel { padding: 12px; }
+    .vs-head strong { max-width: 40%; }
+    .vs-wide { display: none; }
+    .vs-read { font-size: 12px; gap: 0; }
+    .vs .vs-nudge { padding: 4px 6px; }
+    .vs .vs-ghost { font-size: 26px; padding: 0 8px; }
+    .vs-transport { flex-wrap: nowrap; gap: 8px; }
+    .vs-transport .vs-chip { padding: 8px 11px; font-size: 13px; }
+    .vs-bar { gap: 6px; }
+  }
 </style>
 </head>
 <body>
@@ -270,6 +377,10 @@
     <button class="template" data-style="colour">
       <strong>Grey to Colour Reel</strong>
       <span>Black-and-white cards turn to colour, then full-screen shots.</span>
+    </button>
+    <button class="template" data-style="studio">
+      <strong>Video Studio</strong>
+      <span>Merge, trim and crop videos, add songs, or cut music.</span>
     </button>
   </section>
   <section id="editor" hidden>
@@ -865,6 +976,145 @@
     <label>Size <input id="g-size" type="range" min="24" max="180" value="70"></label>
     <label>Up / down <input id="g-texty" type="range" min="5" max="95" value="50"></label>
   </div>
+  </section>
+  <section id="v-editor" class="vs vs-none" hidden>
+  <header class="vs-bar">
+    <button id="v-back" class="vs-ghost" aria-label="Back to templates">‹<span class="vs-wide"> Templates</span></button>
+    <span class="vs-spacer"></span>
+    <div class="vs-seg" id="v-mode"><button data-v="video" class="on">Video</button><button data-v="music">Music only</button></div>
+    <span class="vs-spacer"></span>
+    <button id="v-export" class="vs-cta" disabled>Export</button>
+  </header>
+
+  <div id="v-video">
+    <div class="vs-stage">
+      <div class="vs-frame" id="v-frame"><canvas id="v-view"></canvas><div class="vs-grid"></div></div>
+      <div class="vs-empty" id="v-empty">
+        <label class="vs-chip vs-cta vs-big">＋ Add videos<input id="v-files" type="file" accept="video/*" multiple hidden></label>
+        <p>Then trim, crop and add songs. What you see here is what you export.</p>
+      </div>
+      <div class="vs-busy" id="v-busy" hidden><div class="vs-meter"><i id="v-meter"></i></div><span id="v-busy-text"></span></div>
+    </div>
+
+    <div class="vs-transport">
+      <button id="v-play" class="vs-round" aria-label="Play" disabled></button>
+      <span id="v-clock" class="vs-time"></span>
+      <span class="vs-spacer"></span>
+      <button id="v-split" class="vs-chip" title="Cut the video in two at the white line">✂ Split</button>
+      <label class="vs-chip">＋ Video<input id="v-more" type="file" accept="video/*" multiple hidden></label>
+    </div>
+
+    <div class="vs-timeline"><canvas id="v-line"></canvas></div>
+
+    <div class="vs-done" id="v-done" hidden>
+      <span>✓ Video ready <span class="vs-dim" id="v-size"></span></span>
+      <span class="vs-spacer"></span>
+      <a id="v-save">Save video</a>
+      <button class="vs-icon vs-ghost" id="v-done-close" aria-label="Close">✕</button>
+    </div>
+
+    <nav class="vs-tabs" id="v-tabs">
+      <button data-v="trim" class="on">✂ Trim</button>
+      <button data-v="crop">⤢ Crop</button>
+      <button data-v="song">♫ Song</button>
+      <button data-v="sound">◐ Sound</button>
+    </nav>
+
+    <div class="vs-panel" data-panel="trim">
+      <div class="vs-head">
+        <strong id="v-clip-name"></strong><span class="vs-dim" id="v-clip-info"></span>
+        <span class="vs-spacer"></span>
+        <button class="vs-icon" id="v-left" title="Play earlier">◀</button>
+        <button class="vs-icon" id="v-right" title="Play later">▶</button>
+        <button class="vs-icon vs-danger" id="v-remove" title="Remove this video">✕</button>
+      </div>
+      <div class="vs-range" id="v-trim-box">
+        <canvas id="v-strip"></canvas>
+        <div class="vs-shade l"></div><div class="vs-shade r"></div>
+        <div class="vs-window"><i class="vs-grip l"></i><i class="vs-grip r"></i></div>
+        <div class="vs-needle"></div>
+      </div>
+      <div class="vs-read">
+        <span><button class="vs-nudge" data-n="from:-1">‹</button>Start <b id="v-from"></b><button class="vs-nudge" data-n="from:1">›</button></span>
+        <span>Keeps <b id="v-len"></b></span>
+        <span><button class="vs-nudge" data-n="to:-1">‹</button>End <b id="v-to"></b><button class="vs-nudge" data-n="to:1">›</button></span>
+      </div>
+      <p class="vs-tip">Drag the yellow handles; the preview shows the frame under your finger. ‹ › move one frame.</p>
+    </div>
+
+    <div class="vs-panel" data-panel="crop" hidden>
+      <div class="vs-row"><span class="vs-label">Frame</span>
+        <div class="vs-seg" id="v-shape"><button data-v="9:16" class="on">9:16</button><button data-v="4:5">4:5</button><button data-v="1:1">1:1</button><button data-v="16:9">16:9</button></div></div>
+      <div class="vs-row"><span class="vs-label">Video</span>
+        <div class="vs-seg" id="v-fit"><button data-v="fill" class="on">Fill</button><button data-v="whole">Fit</button></div>
+        <button class="vs-chip" id="v-center">Reset</button></div>
+      <div class="vs-row"><span class="vs-label">Zoom</span><input type="range" id="v-zoom" min="1" max="4" step="0.01" value="1"><b id="v-zoom-val" class="vs-time">1.00×</b></div>
+      <div class="vs-row"><label class="vs-check"><input type="checkbox" id="v-crop-all"> Same crop for every video</label></div>
+      <div class="vs-row"><span class="vs-label">Quality</span>
+        <div class="vs-seg" id="v-quality"><button data-v="720" class="on">720p · faster</button><button data-v="1080">1080p</button></div></div>
+      <p class="vs-tip">Drag the picture to move it. Pinch, or scroll, to zoom. Works while it plays.</p>
+    </div>
+
+    <div class="vs-panel" data-panel="song" hidden>
+      <div class="vs-sub">Main song<span class="vs-dim">under every video set to “Main song”</span></div>
+      <div class="vs-row">
+        <label class="vs-chip">＋ Choose song<input id="v-main-file" type="file" accept="audio/*,video/*" hidden></label>
+        <span class="vs-dim" id="v-main-name">No song yet</span>
+        <span class="vs-spacer"></span>
+        <button class="vs-icon vs-danger" id="v-main-remove" title="Remove song" hidden>✕</button>
+      </div>
+      <div class="vs-wave" id="v-main-wave" hidden><canvas></canvas><div class="vs-slot"></div></div>
+      <div class="vs-row" id="v-main-tools" hidden><span class="vs-label">Volume</span><input type="range" id="v-main-vol" min="0" max="1" step="0.01" value="1"><span class="vs-dim" id="v-main-at"></span></div>
+      <div class="vs-sep"></div>
+      <div class="vs-sub">This video<span class="vs-dim" id="v-song-clip"></span></div>
+      <div class="vs-seg" id="v-clip-song"><button data-v="main" class="on">Main song</button><button data-v="own">Own song</button><button data-v="none">No song</button></div>
+      <div id="v-own" hidden>
+        <div class="vs-row"><label class="vs-chip">Choose its song<input id="v-own-file" type="file" accept="audio/*,video/*" hidden></label><span class="vs-dim" id="v-own-name"></span></div>
+        <div class="vs-wave" id="v-own-wave"><canvas></canvas><div class="vs-slot"></div></div>
+        <div class="vs-row"><span class="vs-label">Volume</span><input type="range" id="v-own-vol" min="0" max="1" step="0.01" value="1"><span class="vs-dim" id="v-own-at"></span></div>
+      </div>
+      <p class="vs-tip">Slide the highlighted part of a song to choose which part plays.</p>
+    </div>
+
+    <div class="vs-panel" data-panel="sound" hidden>
+      <div class="vs-row" id="v-sound-row"><span class="vs-label">This video</span><input type="range" id="v-own-sound" min="0" max="1" step="0.01" value="1"><b id="v-own-sound-val" class="vs-time"></b></div>
+      <p class="vs-dim" id="v-no-sound" hidden>This video has no sound of its own.</p>
+      <div class="vs-row"><button class="vs-chip" id="v-mute-all">Mute all videos</button><button class="vs-chip" id="v-unmute-all">Unmute all</button></div>
+      <div class="vs-row"><label class="vs-check"><input type="checkbox" id="v-fade" checked> Fade songs in and out</label></div>
+    </div>
+  </div>
+
+  <div id="v-music" hidden>
+    <div class="vs-music-empty" id="v-cut-empty">
+      <label class="vs-chip vs-cta vs-big">＋ Choose music<input id="v-cut-file" type="file" accept="audio/*,video/*" hidden></label>
+      <p>A video works too: its sound is used.</p>
+    </div>
+    <div class="vs-panel" id="v-cut-box" hidden>
+      <div class="vs-head"><strong id="v-cut-name"></strong><span class="vs-dim" id="v-cut-info"></span><span class="vs-spacer"></span>
+        <label class="vs-chip">Change<input id="v-cut-change" type="file" accept="audio/*,video/*" hidden></label></div>
+      <div class="vs-range" id="v-cutter">
+        <canvas id="v-cut-wave"></canvas>
+        <div class="vs-shade l"></div><div class="vs-shade r"></div>
+        <div class="vs-window"><i class="vs-grip l"></i><i class="vs-grip r"></i></div>
+        <div class="vs-needle"></div>
+      </div>
+      <div class="vs-read">
+        <span><button class="vs-nudge" data-n="cut-from:-1">‹</button>Start <b id="v-cut-from"></b><button class="vs-nudge" data-n="cut-from:1">›</button></span>
+        <span>Length <b id="v-cut-len"></b></span>
+        <span><button class="vs-nudge" data-n="cut-to:-1">‹</button>End <b id="v-cut-to"></b><button class="vs-nudge" data-n="cut-to:1">›</button></span>
+      </div>
+      <div class="vs-transport">
+        <button id="v-cut-play" class="vs-round" aria-label="Listen"></button>
+        <label class="vs-check"><input type="checkbox" id="v-cut-fade" checked> Fade</label>
+        <span class="vs-spacer"></span>
+        <button class="vs-chip" id="v-cut-use">Use in video</button>
+        <button class="vs-cta" id="v-cut-save">Save music</button>
+      </div>
+      <div class="vs-done" id="v-cut-done" hidden><span>✓ Music ready</span><span class="vs-spacer"></span><a id="v-cut-link">Save</a></div>
+      <p class="vs-tip">Drag the yellow handles. Tap the wave to listen from there. ‹ › move a tenth of a second.</p>
+    </div>
+  </div>
+  <div class="vs-toast" id="v-toast" hidden></div>
   </section>
 </main>
 
@@ -2994,7 +3244,7 @@ function reelScale(canvas, ratio) {
   const anchor = c => anchors.get(c) || anchors.set(c, { real: 0, slow: 0 }).get(c);
   const slowNow = c => manual ?? anchor(c).slow + (clock.call(c) - anchor(c).real) * speed;
   const realTime = (c, t) => anchor(c).real + (t - anchor(c).slow) / speed;
-  const isLive = c => !(window.OfflineAudioContext && c instanceof OfflineAudioContext);
+  const isLive = c => !c.reelRaw && !(window.OfflineAudioContext && c instanceof OfflineAudioContext);
   Object.defineProperty(proto, 'currentTime', { configurable: true, get() { return isLive(this) ? slowNow(this) : clock.call(this); } });
 
   /* ---------- volume fades and wiring, remembered for the export ---------- */
@@ -3069,18 +3319,28 @@ function reelScale(canvas, ratio) {
         audition?.stop();
         if (!lastSong) { note('Press Play once first, so the song is loaded.'); return; }
         const node = lastSong.context.createBufferSource();
-        node.buffer = lastSong.buffer;                        // original speed, just to find the spot
         node.connect(lastSong.context.destination);
         lastSong.context.resume();
         audition = node;
-        nativeStart.call(node, 0, (+input.value || 0) % lastSong.buffer.duration, 4);
         bufferSlot.set.call(node, lastSong.buffer);
+        nativeStart.call(node, 0, (+input.value || 0) % lastSong.buffer.duration, 4);
       };
       row.append(`${k + 1}: from `, input, ' s ', hear);
       list.append(row);
     }
   }
   const note = text => { const n = $('export-note'); n.textContent = text; n.hidden = !text; };
+  // Writes encoded AAC into the file. The header is ours, so it does not depend on what the browser reports.
+  window.reelAudio = muxer => {
+    let written = 0;
+    return (chunk) => {
+      let data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      if (data[0] === 0xFF && (data[1] & 0xF6) === 0xF0) data = data.subarray(data[1] & 1 ? 7 : 9);
+      muxer.addAudioChunkRaw(data, chunk.type, chunk.timestamp, chunk.duration || Math.round(1024e6 / RATE),
+        written++ ? undefined : { decoderConfig: { codec: 'mp4a.40.2', sampleRate: RATE, numberOfChannels: 2, description: new Uint8Array([0x11, 0x90]) } });
+    };
+  };
 
   /* ---------- sound sources ---------- */
   // A source accepts its buffer only once, so hold it back until start() knows the speed.
@@ -3095,7 +3355,10 @@ function reelScale(canvas, ratio) {
   const nativeStart = AudioBufferSourceNode.prototype.start, nativeStop = AudioBufferSourceNode.prototype.stop;
   AudioBufferSourceNode.prototype.start = function (when = 0, offset = 0, duration) {
     const context = this.context, song = held.get(this);
-    if (!isLive(context) || !song) return nativeStart.call(this, when, offset, ...(duration === undefined ? [] : [duration]));
+    if (!isLive(context) || !song) {
+      if (song) bufferSlot.set.call(this, song);
+      return nativeStart.call(this, when, offset, ...(duration === undefined ? [] : [duration]));
+    }
     lastSong = { context, buffer: song };
     const own = offset, loop = this.loop, from = this.loopStart, to = this.loopEnd, first = startOf(0);
     if (first) { offset = (offset + first) % song.duration; this.loop = true; }
@@ -3128,7 +3391,7 @@ function reelScale(canvas, ratio) {
     set(value) { wanted.set(this, value); rate.set.call(this, value * speed); }
   });
   media.play = function () {
-    if (this.tagName !== 'VIDEO' || this.controls) return nativePlay.call(this);
+    if (this.tagName !== 'VIDEO' || this.controls || this.dataset.raw !== undefined) return nativePlay.call(this);
     live.add(this);
     if (job) return Promise.resolve();                         // the export moves it frame by frame
     rate.set.call(this, (wanted.get(this) ?? 1) * speed);
@@ -3201,7 +3464,7 @@ function reelScale(canvas, ratio) {
   }
   const videoConfig = (width, height, bitrate) => choose(['avc1.640028', 'avc1.4d0028', 'avc1.42002a', 'avc1.640033'], VideoEncoder,
     codec => ({ codec, width, height, bitrate, framerate: FPS }));
-  const audioConfig = () => choose(['mp4a.40.2', 'opus'], AudioEncoder,
+  const audioConfig = () => choose(['mp4a.40.2'], AudioEncoder,
     codec => ({ codec, sampleRate: RATE, numberOfChannels: 2, bitrate: 160000 }));
 
   // Sound for the whole video: each repeat plays the song again from its own starting point.
@@ -3234,8 +3497,9 @@ function reelScale(canvas, ratio) {
   }
 
   async function encodeSound(sound, config, muxer) {
-    let failure = null;
-    const encoder = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: e => failure = e });
+    let failure = null, written = 0;
+    const write = window.reelAudio(muxer);
+    const encoder = new AudioEncoder({ output: chunk => { write(chunk); written++; }, error: e => failure = e });
     encoder.configure(config);
     for (let at = 0; at < sound.length; at += 4800) {
       const n = Math.min(4800, sound.length - at), data = new Float32Array(n * 2);
@@ -3249,6 +3513,7 @@ function reelScale(canvas, ratio) {
     await encoder.flush();
     encoder.close();
     if (failure) throw failure;
+    if (!written) throw new Error('the song could not be added');
   }
 
   async function record(recorder) {
@@ -3296,13 +3561,19 @@ function reelScale(canvas, ratio) {
     const muxer = new Mp4Muxer.Muxer({
       target: new Mp4Muxer.ArrayBufferTarget(), fastStart: 'in-memory', firstTimestampBehavior: 'offset',
       video: { codec: 'avc', width, height, frameRate: FPS },
-      audio: { codec: audio.codec === 'opus' ? 'opus' : 'aac', numberOfChannels: 2, sampleRate: RATE }
+      audio: { codec: 'aac', numberOfChannels: 2, sampleRate: RATE }
     });
     // The picture of every repeat is the same, so the encoded frames are written again.
     const meta = pieces.find(p => p.meta?.decoderConfig)?.meta;
     for (let k = 0; k < repeats; k++)
       pieces.forEach((p, i) => muxer.addVideoChunkRaw(p.data, p.type, Math.round(k * length * 1e6) + p.time, Math.round(1e6 / FPS), k || i ? undefined : meta));
-    if (job.sources.length) await encodeSound(await mix(job.sources, origin, length, repeats), audio, muxer);
+    if (!job.sources.length) throw new Error('the song was not picked up');
+    const sound = await mix(job.sources, origin, length, repeats);
+    let peak = 0;
+    for (let i = 0, d = sound.getChannelData(0); i < d.length; i += 11) peak = Math.max(peak, Math.abs(d[i]));
+    if (peak < .001) throw new Error('the song came out silent');
+    await encodeSound(sound, audio, muxer);
+    recorder.report = `Song added (${length * repeats > 0 ? (length * repeats).toFixed(1) : 0} s, AAC).`;
     muxer.finalize();
     return new Blob([muxer.target.buffer], { type: 'video/mp4' });
   }
@@ -3337,7 +3608,7 @@ function reelScale(canvas, ratio) {
         pending.forEach(callback => raf(callback));
         lockable().forEach(el => el.disabled = false);
         this.state = 'inactive';
-        note(problem || '');
+        note(problem || this.report || '');
         if (blob) this.ondataavailable?.({ data: blob });
         this.onstop?.(new Event('stop'));
         this.dispatchEvent(new Event('stop'));
@@ -3640,7 +3911,7 @@ function reelScale(canvas, ratio) {
     scrollTo(0, 0);
   }
   document.querySelectorAll('.template').forEach(card => card.onclick = () => {
-    const own = { words: 'w-editor', location: 'l-editor', tata: 't-editor', year: 'y-editor', siri: 's-editor', place: 'p-editor', cards: 'm-editor', birds: 'b-editor', grid: 'k-editor', colour: 'g-editor' }[card.dataset.style];
+    const own = { words: 'w-editor', location: 'l-editor', tata: 't-editor', year: 'y-editor', siri: 's-editor', place: 'p-editor', cards: 'm-editor', birds: 'b-editor', grid: 'k-editor', colour: 'g-editor', studio: 'v-editor' }[card.dataset.style];
     if (own) {
       $('picker').hidden = true;
       $(own).hidden = false;
@@ -8685,6 +8956,930 @@ $('back').onclick = () => {
   document.getElementById('picker').hidden = false;
   scrollTo(0, 0);
 };
+})();
+</script>
+<script>
+/* Video Studio: merge videos, trim them with handles, crop on the preview (even while it plays),
+   put songs under them, and cut music on its own. It keeps real time, so the engine's speed and
+   repeat settings leave it alone. */
+(() => {
+  const $ = id => document.getElementById('v-' + id);
+  const FPS = 30, RATE = 48000;
+  const root = $('editor'), view = $('view'), ctx = view.getContext('2d'), frame = $('frame'), line = $('line');
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
+  };
+  const clips = [];
+  let whole = null;                          // main song: { name, buffer, at, volume }
+  let only = null;                           // music being cut: { name, buffer, from, to, cursor }
+  let audio = null, playing = false, position = 0, startedAt = 0, raf = 0, nodes = [], busy = false, selected = 0;
+  let tab = 'trim', cropAll = false, shapeValue = '9:16', quality = 720;
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const secs = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
+  const length = clip => Math.max(.1, clip.end - clip.start);
+  const total = () => clips.reduce((sum, c) => sum + length(c), 0);
+  const startOf = i => clips.slice(0, i).reduce((s, c) => s + length(c), 0);
+  function at(t) {                                            // which clip is on screen at second t
+    let from = 0;
+    for (const [i, clip] of clips.entries()) {
+      if (t < from + length(clip) || i === clips.length - 1) return { clip, i, from, local: clamp(t - from, 0, length(clip)) };
+      from += length(clip);
+    }
+    return null;
+  }
+  const mark = (id, value) => $(id).querySelectorAll('button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === value));
+  function seg(id, pick) {
+    $(id).onclick = e => {
+      const b = e.target.closest('button[data-v]');
+      if (!b || b.disabled) return;
+      mark(id, b.dataset.v);
+      pick(b.dataset.v);
+    };
+  }
+  let toastTimer = 0;
+  function toast(text) {
+    const t = $('toast');
+    t.textContent = text; t.hidden = !text;
+    clearTimeout(toastTimer);
+    if (text) toastTimer = setTimeout(() => t.hidden = true, 3500);
+  }
+  function setBusy(text, part = 0) {
+    $('busy').hidden = !text;
+    $('busy-text').textContent = text || '';
+    $('meter').style.width = `${clamp(part, 0, 1) * 100}%`;
+  }
+  function sizeCanvas(c) {
+    const dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return null;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+
+  function context() {
+    if (!audio) { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.reelRaw = true; }
+    return audio;
+  }
+  async function decodeFile(file) {
+    try { return await context().decodeAudioData(await file.arrayBuffer()); } catch { return null; }
+  }
+
+  /* ---------- drawing helpers: song waves and film strips ---------- */
+  const peakCache = new WeakMap();
+  function peaks(buffer) {
+    if (peakCache.has(buffer)) return peakCache.get(buffer);
+    const n = 1500, out = new Float32Array(n), step = buffer.length / n, stride = Math.max(1, Math.floor(step / 48));
+    const channels = [...Array(Math.min(2, buffer.numberOfChannels))].map((_, c) => buffer.getChannelData(c));
+    let top = 1e-6;
+    for (let i = 0; i < n; i++) {
+      let m = 0;
+      for (let j = Math.floor(i * step); j < Math.floor((i + 1) * step); j += stride) for (const d of channels) m = Math.max(m, Math.abs(d[j]));
+      out[i] = m; top = Math.max(top, m);
+    }
+    for (let i = 0; i < n; i++) out[i] /= top;
+    peakCache.set(buffer, out);
+    return out;
+  }
+  function waveform(g, buffer, x, y, w, h, color, from, span) {     // song seconds from..from+span across w
+    const p = peaks(buffer), d = buffer.duration;
+    g.fillStyle = color;
+    for (let px = 0; px < w; px += 3) {
+      const t = ((from + (px + 1) / w * span) % d + d) % d;
+      const bar = Math.max(1.5, p[Math.min(p.length - 1, Math.floor(t / d * p.length))] * h);
+      g.fillRect(x + px, y + (h - bar) / 2, 2, bar);
+    }
+  }
+  function tiles(g, clip, s, e, x, y, w, h) {                       // film strip of seconds s..e
+    const f = clip.frames, tw = Math.max(20, h * f[0].c.width / f[0].c.height), d = clip.video.duration;
+    for (let px = 0; px < w; px += tw) {
+      const t = s + Math.min(1, (px + tw / 2) / w) * (e - s);
+      g.drawImage(f[clamp(Math.round(t / d * f.length - .5), 0, f.length - 1)].c, x + px, y, tw, h);
+    }
+  }
+
+  /* ---------- picture ---------- */
+  const tiny = document.createElement('canvas');
+  function geometry(clip) {
+    const W = view.width, H = view.height, v = clip.video, vw = v.videoWidth, vh = v.videoHeight;
+    const cover = Math.max(W / vw, H / vh), contain = Math.min(W / vw, H / vh);
+    const k = (clip.fit === 'whole' ? contain : cover) * clip.zoom;
+    const sw = Math.min(vw, W / k), sh = Math.min(vh, H / k);
+    return { W, H, v, vw, vh, cover, k, sw, sh };
+  }
+  function paint(clip) {
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, view.width, view.height);
+    if (!clip || !clip.video.videoWidth || clip.video.readyState < 2) return;
+    const { W, H, v, vw, vh, cover, k, sw, sh } = geometry(clip), w = sw * k, h = sh * k;
+    if (w < W - 1 || h < H - 1) {                             // soft blurred fill around the video
+      tiny.width = 24; tiny.height = Math.max(1, Math.round(24 * H / W));
+      const cw = W / cover, ch = H / cover;
+      tiny.getContext('2d').drawImage(v, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, tiny.width, tiny.height);
+      ctx.drawImage(tiny, 0, 0, W, H);
+      ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.drawImage(v, (vw - sw) * clip.x, (vh - sh) * clip.y, sw, sh, (W - w) / 2, (H - h) / 2, w, h);
+  }
+
+  const seeked = video => new Promise(resolve => {
+    const done = () => { clearTimeout(timer); video.removeEventListener('seeked', done); resolve(); };
+    const timer = setTimeout(done, 2000);
+    video.addEventListener('seeked', done);
+  });
+  async function seek(video, time) {
+    time = clamp(time, 0, Math.max(0, video.duration - .01));
+    if (Math.abs(video.currentTime - time) < .001 && video.readyState >= 2) return;
+    const wait = seeked(video);
+    video.currentTime = time;
+    await wait;
+  }
+  let want = null, peeking = false;                           // show one frame while a handle moves; drop stale ones
+  async function peek(clip, time) {
+    want = { clip, time };
+    if (peeking) return;
+    peeking = true;
+    while (want) { const w = want; want = null; await seek(w.clip.video, w.time); if (!playing && !busy) paint(w.clip); }
+    peeking = false;
+  }
+  async function still() {
+    showTime(); drawLine();
+    if (playing || busy) return;
+    const here = at(position);
+    if (here && here.i !== selected) { selected = here.i; panels(); drawLine(); }
+    if (here) await seek(here.clip.video, here.clip.start + here.local);
+    if (!playing && !busy) paint(here?.clip);
+  }
+  function showTime() {
+    $('clock').innerHTML = `${secs(position)} <span>/ ${secs(total())}</span>`;
+  }
+
+  /* ---------- timeline: videos above, songs below, white line = now ---------- */
+  function songOf(clip, from) {
+    if (clip.mode === 'own' && clip.song) return { buffer: clip.song.buffer, at: clip.song.at, color: '#5eead4', tint: 'rgba(45,212,191,.14)' };
+    if (clip.mode === 'main' && whole) return { buffer: whole.buffer, at: whole.at + from, color: '#a991ff', tint: 'rgba(139,108,255,.16)' };
+    return null;
+  }
+  function drawLine() {
+    const s = sizeCanvas(line), T = total();
+    if (!s || !T) return;
+    const { g, w, h } = s;
+    let from = 0, any = false;
+    clips.forEach((clip, i) => {
+      const x = from / T * w, cw = length(clip) / T * w, bx = x + 1.5, bw = Math.max(3, cw - 3);
+      g.save(); g.beginPath(); g.roundRect(bx, 4, bw, 50, 8); g.clip();
+      tiles(g, clip, clip.start, clip.end, bx, 4, bw, 50);
+      if (i !== selected) { g.fillStyle = 'rgba(11,13,18,.4)'; g.fillRect(bx, 4, bw, 50); }
+      g.restore();
+      if (i === selected) { g.lineWidth = 2.5; g.strokeStyle = '#ffd23f'; g.beginPath(); g.roundRect(bx, 4, bw, 50, 8); g.stroke(); }
+      const song = songOf(clip, from);
+      g.save(); g.beginPath(); g.roundRect(bx, 60, bw, 26, 6); g.clip();
+      g.fillStyle = song ? song.tint : 'rgba(255,255,255,.04)'; g.fillRect(bx, 60, bw, 26);
+      if (song) { any = true; waveform(g, song.buffer, bx + 2, 62, bw - 4, 22, song.color, song.at, length(clip)); }
+      g.restore();
+      from += length(clip);
+    });
+    if (!any) {
+      g.fillStyle = '#8e97ad'; g.font = '600 12px Inter, system-ui, sans-serif'; g.textBaseline = 'middle';
+      g.fillText('♫  Tap here to add a song', 12, 73);
+    }
+    const px = clamp(position / T * w, 1, w - 1);
+    g.fillStyle = '#fff'; g.fillRect(px - 1, 0, 2, h);
+    g.beginPath(); g.arc(px, 4, 4.5, 0, 7); g.fill();
+  }
+  line.onpointerdown = e => {
+    if (busy || !clips.length) return;
+    const r = line.getBoundingClientRect(), was = playing;
+    halt();
+    const go = ev => {
+      position = clamp((ev.clientX - r.left) / r.width * total(), 0, total() - .001);
+      const here = at(position);
+      if (here.i !== selected) { selected = here.i; panels(); }
+      still();
+    };
+    go(e);
+    if (e.clientY - r.top > 56) setTab('song');
+    line.setPointerCapture(e.pointerId);
+    line.onpointermove = go;
+    line.onpointerup = line.onpointercancel = () => { line.onpointermove = line.onpointerup = null; if (was) play(); };
+  };
+
+  /* ---------- a range with two handles, for video trims and music cuts ---------- */
+  function rangeTool(box, o) {
+    const [left, right] = box.querySelectorAll('.vs-shade'), win = box.querySelector('.vs-window'), needle = box.querySelector('.vs-needle');
+    const tool = {
+      layout() {
+        const d = o.duration();
+        if (!d) return;
+        const a = o.from() / d * 100, b = o.to() / d * 100;
+        left.style.width = `${a}%`; right.style.width = `${100 - b}%`;
+        win.style.left = `${a}%`; win.style.width = `${b - a}%`;
+      },
+      needle(t) { needle.hidden = t == null; if (t != null) needle.style.left = `${clamp(t / o.duration(), 0, 1) * 100}%`; }
+    };
+    let drag = null;
+    const move = e => {
+      if (!drag) return;
+      o.change(drag.which, clamp((e.clientX - drag.r.left) / drag.r.width * drag.d, 0, drag.d));
+      tool.layout();
+    };
+    box.onpointerdown = e => {
+      const d = o.duration();
+      if (!d || busy) return;
+      const grip = e.target.closest('.vs-grip');
+      drag = { which: grip ? (grip.classList.contains('l') ? 'from' : 'to') : 'scrub', r: box.getBoundingClientRect(), d };
+      box.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      move(e);
+    };
+    box.onpointermove = move;
+    box.onpointerup = box.onpointercancel = () => { if (!drag) return; const which = drag.which; drag = null; o.done?.(which); };
+    return tool;
+  }
+
+  /* ---------- a song wave with a sliding window: which part of the song plays ---------- */
+  function slotTool(box, song, span, label) {
+    const canvas = box.querySelector('canvas'), slot = box.querySelector('.vs-slot');
+    const tool = {
+      draw() {
+        const s = song(), c = s && sizeCanvas(canvas);
+        if (!c) return;
+        const d = s.buffer.duration, sp = Math.min(span(), d);
+        waveform(c.g, s.buffer, 4, 6, c.w - 8, c.h - 12, '#596178', 0, d);
+        slot.style.left = `${clamp(s.at, 0, d - sp) / d * 100}%`;
+        slot.style.width = `${sp / d * 100}%`;
+        label(`plays ${secs(s.at)} – ${secs(s.at + span())}`);
+      }
+    };
+    let drag = null;
+    box.onpointerdown = e => {
+      const s = song();
+      if (!s || busy) return;
+      const r = box.getBoundingClientRect(), d = s.buffer.duration, sp = Math.min(span(), d);
+      if (e.target !== slot) s.at = clamp((e.clientX - r.left) / r.width * d - sp / 2, 0, d - sp);
+      drag = { r, d, sp, x: e.clientX, at: s.at, was: playing };
+      halt();
+      box.setPointerCapture(e.pointerId);
+      tool.draw(); edited();
+    };
+    box.onpointermove = e => {
+      if (!drag) return;
+      song().at = clamp(drag.at + (e.clientX - drag.x) / drag.r.width * drag.d, 0, drag.d - drag.sp);
+      tool.draw(); drawLine();
+    };
+    box.onpointerup = box.onpointercancel = () => { if (!drag) return; const was = drag.was; drag = null; if (was) play(); };
+    return tool;
+  }
+
+  /* ---------- sound: one plan, used to play and to export ---------- */
+  // `offset` is the second of the video to begin at.
+  function schedule(target, destination, offset) {
+    const made = [], base = target.currentTime + (target instanceof (window.OfflineAudioContext || Object) ? 0 : .1);
+    const add = (buffer, from, to, songAt, volume) => {       // from/to are seconds on the video
+      if (!buffer || volume <= 0 || to <= offset) return;
+      const begin = Math.max(from, offset), node = target.createBufferSource(), gain = target.createGain();
+      let inside = songAt + (begin - from);
+      node.buffer = buffer;
+      if (inside >= buffer.duration) inside %= buffer.duration;
+      node.loop = true;
+      const when = base + begin - offset, end = base + to - offset;
+      gain.gain.setValueAtTime(volume, when);
+      if ($('fade').checked) {
+        const fade = Math.min(1, (to - begin) / 2);
+        gain.gain.setValueAtTime(0, when); gain.gain.linearRampToValueAtTime(volume, when + Math.min(fade, .4));
+        gain.gain.setValueAtTime(volume, end - Math.min(fade, .8)); gain.gain.linearRampToValueAtTime(0, end);
+      }
+      node.connect(gain); gain.connect(destination);
+      node.start(when, inside); node.stop(end);
+      made.push(node);
+    };
+    let from = 0;
+    const shared = [];                                        // stretches that use the main song
+    for (const clip of clips) {
+      const to = from + length(clip);
+      if (clip.sound && clip.start < clip.sound.duration) add(padded(clip), from, to, clip.start, clip.volume);
+      if (clip.mode === 'own') { if (clip.song) add(clip.song.buffer, from, to, clip.song.at, clip.song.volume); }
+      else if (clip.mode === 'main') {
+        if (shared.length && shared.at(-1)[1] === from) shared.at(-1)[1] = to;
+        else shared.push([from, to]);
+      }
+      from = to;
+    }
+    if (whole) for (const [a, b] of shared) add(whole.buffer, a, b, whole.at + a, whole.volume);
+    return made;
+  }
+  // A video's own sound must not start again if it is shorter than the picture: add silence after it.
+  function padded(clip) {
+    const s = clip.sound;
+    if (clip.pad && clip.pad.duration >= clip.video.duration - .01) return clip.pad;
+    if (s.duration >= clip.video.duration - .01) return clip.pad = s;
+    const out = context().createBuffer(s.numberOfChannels, Math.ceil(clip.video.duration * s.sampleRate), s.sampleRate);
+    for (let c = 0; c < s.numberOfChannels; c++) out.getChannelData(c).set(s.getChannelData(c));
+    return clip.pad = out;
+  }
+
+  /* ---------- playing ---------- */
+  function halt() {
+    const was = playing;
+    playing = false; cancelAnimationFrame(raf);
+    nodes.forEach(n => { try { n.stop(); } catch {} }); nodes = [];
+    clips.forEach(c => c.video.pause());
+    $('play').innerHTML = ICON.play;
+    return was;
+  }
+  function follow(t) {                                        // keep the right video running in step
+    const here = at(t);
+    for (const clip of clips) if (clip.video !== here?.clip.video && !clip.video.paused) clip.video.pause();
+    if (!here) return null;
+    const v = here.clip.video, want = here.clip.start + here.local;
+    if (Math.abs(v.currentTime - want) > .25 && !v.seeking) v.currentTime = want;
+    if (v.paused) v.play().catch(() => {});
+    return here;
+  }
+  function loop(onEnd) {
+    const t = Math.max(0, context().currentTime - startedAt), end = total();
+    if (t >= end) return onEnd();
+    position = t;
+    const here = follow(t);
+    if (here && here.i !== selected) { selected = here.i; panels(); }
+    paint(here?.clip);
+    showTime(); drawLine();
+    if (here && tab === 'trim') trimTool.needle(here.clip.start + here.local);
+    raf = requestAnimationFrame(() => loop(onEnd));
+  }
+  function start(destination) {
+    playing = true;
+    nodes = schedule(context(), destination, position);
+    startedAt = context().currentTime + .1 - position;
+  }
+  async function play() {
+    if (!clips.length || busy) return;
+    context().resume();
+    stopListen();
+    clips.forEach(c => c.video.play().then(() => { if (!playing) c.video.pause(); }).catch(() => {}));   // iPhone needs the tap
+    if (position >= total() - .05) position = 0;
+    const here = at(position);
+    await seek(here.clip.video, here.clip.start + here.local);
+    start(context().destination);
+    $('play').innerHTML = ICON.pause;
+    loop(() => { halt(); position = 0; still(); });
+  }
+  // After a change to the sound, carry on playing with the new sound.
+  function resync() { if (halt()) play(); }
+
+  /* ---------- export ---------- */
+  async function supported(Encoder, list, make) {
+    if (!Encoder) return null;
+    for (const codec of list) {
+      const config = make(codec);
+      try { if ((await Encoder.isConfigSupported(config)).supported) return config; } catch {}
+    }
+    return null;
+  }
+  const audioConfig = codecs => supported(window.AudioEncoder, codecs, codec => ({ codec, sampleRate: RATE, numberOfChannels: 2, bitrate: 160000 }));
+  async function encodeSound(sound, config, muxer) {
+    let failure = null;
+    const encoder = new AudioEncoder({ output: window.reelAudio(muxer), error: e => failure = e });
+    encoder.configure(config);
+    for (let i = 0; i < sound.length; i += 4800) {
+      const n = Math.min(4800, sound.length - i), data = new Float32Array(n * 2);
+      data.set(sound.getChannelData(0).subarray(i, i + n), 0);
+      data.set(sound.getChannelData(Math.min(1, sound.numberOfChannels - 1)).subarray(i, i + n), n);
+      const piece = new AudioData({ format: 'f32-planar', sampleRate: RATE, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / RATE * 1e6), data });
+      encoder.encode(piece); piece.close();
+      while (encoder.encodeQueueSize > 20) await new Promise(r => setTimeout(r, 4));
+    }
+    await encoder.flush(); encoder.close();
+    if (failure) throw failure;
+  }
+  async function mixAll() {
+    const offline = new OfflineAudioContext(2, Math.max(1, Math.ceil(total() * RATE)), RATE);
+    return schedule(offline, offline.destination, 0).length ? offline.startRendering() : null;
+  }
+  function offer(link, blob, name) {
+    if (link.href) URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(blob); link.download = name;
+  }
+  function lock(on) {
+    busy = on;
+    root.querySelectorAll('button, input').forEach(el => el.disabled = on);
+    if (!on) panels();
+  }
+  const hideDone = () => { $('done').hidden = true; };
+
+  // Frame by frame: slow devices take longer, but the video does not stutter.
+  async function exportExact(video, audioSet) {
+    const { width, height } = view, frames = Math.ceil(total() * FPS);
+    const muxer = new Mp4Muxer.Muxer({
+      target: new Mp4Muxer.ArrayBufferTarget(), fastStart: 'in-memory', firstTimestampBehavior: 'offset',
+      video: { codec: 'avc', width, height, frameRate: FPS },
+      audio: { codec: 'aac', numberOfChannels: 2, sampleRate: RATE }
+    });
+    let failure = null;
+    const encoder = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: e => failure = e });
+    encoder.configure(video);
+    for (let i = 0; i < frames; i++) {
+      const here = at(i / FPS + 1e-6);
+      await seek(here.clip.video, here.clip.start + here.local);
+      paint(here.clip);
+      const shot = new VideoFrame(view, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+      encoder.encode(shot, { keyFrame: i % 60 === 0 }); shot.close();
+      while (encoder.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 4));
+      if (failure) throw failure;
+      if (i % 10 === 0) { setBusy(`Exporting… ${Math.round(i / frames * 100)}%`, i / frames * .95); position = i / FPS; showTime(); drawLine(); }
+    }
+    await encoder.flush(); encoder.close();
+    setBusy('Adding the sound…', .97);
+    const sound = await mixAll();
+    if (sound) await encodeSound(sound, audioSet, muxer);
+    muxer.finalize();
+    return new Blob([muxer.target.buffer], { type: 'video/mp4' });
+  }
+  // For browsers without the encoders: record while playing.
+  async function exportLive() {
+    const out = context().createMediaStreamDestination();
+    const stream = new MediaStream([...view.captureStream(FPS).getVideoTracks(), ...out.stream.getAudioTracks()]);
+    const type = ['video/mp4', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+    const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8e6 }), chunks = [];
+    recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const stopped = new Promise(resolve => recorder.onstop = resolve);
+    position = 0;
+    await seek(clips[0].video, clips[0].start);
+    recorder.start(500);
+    start(out);
+    const ticker = setInterval(() => setBusy('Recording… keep this page open and on screen.', position / total()), 250);
+    await new Promise(resolve => loop(resolve));
+    clearInterval(ticker);
+    halt(); recorder.stop();
+    await stopped;
+    return new Blob(chunks, { type });
+  }
+
+  $('export').onclick = async () => {
+    if (!clips.length) return;
+    halt(); stopListen(); context().resume();
+    clips.forEach(c => c.video.play().then(() => c.video.pause()).catch(() => {}));
+    lock(true); hideDone();
+    setBusy('Getting ready…', 0);
+    const wake = await navigator.wakeLock?.request('screen').catch(() => null);
+    try {
+      const video = await supported(window.VideoEncoder, ['avc1.640028', 'avc1.4d0028', 'avc1.42002a', 'avc1.640033'],
+        codec => ({ codec, width: view.width, height: view.height, bitrate: view.width * view.height * 7, framerate: FPS }));
+      const sound = await audioConfig(['mp4a.40.2']);
+      const blob = video && sound ? await exportExact(video, sound) : await exportLive();
+      offer($('save'), blob, `studio.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`);
+      $('size').textContent = `· ${secs(total())} · ${(blob.size / 1e6).toFixed(1)} MB`;
+      $('done').hidden = false;
+    } catch (error) {
+      toast(`Export failed: ${error.message}. Try 720p or a shorter video.`);
+    }
+    wake?.release();
+    setBusy(null);
+    position = 0;
+    lock(false);
+    still();
+  };
+  $('done-close').onclick = hideDone;
+
+  /* ---------- clips ---------- */
+  const once = (target, event, ms) => new Promise(resolve => {
+    const done = () => { clearTimeout(timer); target.removeEventListener(event, done); resolve(); };
+    const timer = setTimeout(done, ms);
+    target.addEventListener(event, done);
+  });
+  async function loadClip(file) {
+    const video = document.createElement('video');
+    video.dataset.raw = ''; video.muted = true; video.playsInline = true; video.preload = 'auto';
+    const ready = once(video, 'loadeddata', 8000);
+    video.src = URL.createObjectURL(file); video.load();
+    video.play().then(() => video.pause()).catch(() => {});   // makes iPhone load the picture
+    await ready;
+    if (!video.videoWidth || !Number.isFinite(video.duration)) throw new Error('cannot read');
+    video.pause();
+    const n = clamp(Math.round(video.duration * 2), 6, 14), th = 72;
+    const tw = Math.round(clamp(th * video.videoWidth / video.videoHeight, 40, 128)), frames = [];
+    for (let k = 0; k < n; k++) {
+      await seek(video, (k + .5) / n * video.duration);
+      const c = document.createElement('canvas');
+      c.width = tw; c.height = th;
+      c.getContext('2d').drawImage(video, 0, 0, tw, th);
+      frames.push({ c });
+    }
+    const crop = cropAll && clips[0] ? { zoom: clips[0].zoom, x: clips[0].x, y: clips[0].y, fit: clips[0].fit } : { zoom: 1, x: .5, y: .5, fit: 'fill' };
+    return { name: file.name, video, frames, start: 0, end: video.duration, sound: await decodeFile(file), volume: 1, song: null, mode: 'main', ...crop };
+  }
+  async function addFiles(list) {
+    if (!list.length) return;
+    halt(); hideDone(); lock(true);
+    const failed = [], first = clips.length;
+    for (const [i, file] of list.entries()) {
+      setBusy(`Loading video ${i + 1} of ${list.length}…`, i / list.length);
+      try { clips.push(await loadClip(file)); } catch { failed.push(file.name); }
+    }
+    setBusy(null);
+    if (clips.length > first) { selected = first; position = startOf(first); }
+    lock(false);
+    if (failed.length) toast(`Could not read: ${failed.join(', ')}`);
+    still();
+  }
+  $('files').onchange = $('more').onchange = e => { const list = [...e.target.files]; e.target.value = ''; addFiles(list); };
+
+  /* ---------- panels ---------- */
+  function setTab(name) {
+    tab = name;
+    mark('tabs', name);
+    root.querySelectorAll('#v-video [data-panel]').forEach(p => p.hidden = p.dataset.panel !== name);
+    panels();
+  }
+  seg('tabs', setTab);
+
+  function panels() {
+    const clip = clips[selected];
+    root.classList.toggle('vs-none', !clips.length);
+    $('empty').hidden = !!clips.length;
+    for (const id of ['play', 'export', 'split']) $(id).disabled = !clips.length || busy;
+    if (!playing) $('play').innerHTML = ICON.play;
+    if (!clip) return;
+    // trim
+    $('clip-name').textContent = `${selected + 1}. ${clip.name}`;
+    $('clip-info').textContent = `${secs(clip.video.duration)} video`;
+    $('left').disabled = busy || selected === 0;
+    $('right').disabled = busy || selected === clips.length - 1;
+    readTrim();
+    const strip = sizeCanvas($('strip'));
+    if (strip) tiles(strip.g, clip, 0, clip.video.duration, 0, 0, strip.w, strip.h);
+    trimTool.layout();
+    const here = at(position);
+    trimTool.needle(here?.i === selected ? clip.start + here.local : null);
+    // crop
+    mark('fit', clip.fit);
+    $('zoom').value = clip.zoom;
+    $('zoom-val').textContent = `${clip.zoom.toFixed(2)}×`;
+    // songs
+    $('main-name').textContent = whole ? whole.name : 'No song yet';
+    $('main-remove').hidden = $('main-wave').hidden = $('main-tools').hidden = !whole;
+    if (whole) { $('main-vol').value = whole.volume; mainTool.draw(); }
+    $('song-clip').textContent = `${selected + 1}. ${clip.name}`;
+    mark('clip-song', clip.mode);
+    $('own').hidden = clip.mode !== 'own';
+    $('own-name').textContent = clip.song ? clip.song.name : 'No song chosen';
+    $('own-wave').hidden = !clip.song;
+    $('own-vol').closest('.vs-row').hidden = !clip.song;
+    if (clip.song) { $('own-vol').value = clip.song.volume; ownTool.draw(); }
+    // sound
+    $('sound-row').hidden = !clip.sound;
+    $('no-sound').hidden = !!clip.sound;
+    $('own-sound').value = clip.volume;
+    $('own-sound-val').textContent = `${Math.round(clip.volume * 100)}%`;
+  }
+  // Anything that changes the video: hide the old export and redraw.
+  function edited() { hideDone(); drawLine(); showTime(); }
+
+  /* trim */
+  function readTrim() {
+    const clip = clips[selected];
+    $('from').textContent = secs(clip.start);
+    $('to').textContent = secs(clip.end);
+    $('len').textContent = `${length(clip).toFixed(1)} s`;
+  }
+  const trimTool = rangeTool($('trim-box'), {
+    duration: () => clips[selected]?.video.duration || 0,
+    from: () => clips[selected].start,
+    to: () => clips[selected].end,
+    change(which, t) {
+      const clip = clips[selected];
+      halt();
+      if (which === 'from') { clip.start = Math.min(t, clip.end - .1); peek(clip, clip.start); trimTool.needle(clip.start); }
+      else if (which === 'to') { clip.end = Math.max(t, clip.start + .1); peek(clip, clip.end - .02); trimTool.needle(clip.end); }
+      else { const local = clamp(t, clip.start, clip.end - .02); position = startOf(selected) + local - clip.start; peek(clip, local); trimTool.needle(local); }
+      readTrim(); edited();
+    },
+    done(which) {
+      if (which === 'from') position = startOf(selected);
+      if (which === 'to') position = startOf(selected) + length(clips[selected]) - .02;
+      still();
+    }
+  });
+  function nudge(key, dir) {
+    if (key.startsWith('cut-')) {
+      if (!only) return;
+      const d = only.buffer.duration;
+      if (key === 'cut-from') only.from = clamp(only.from + dir * .1, 0, only.to - .1);
+      else only.to = clamp(only.to + dir * .1, only.from + .1, d);
+      only.cursor = key === 'cut-from' ? only.from : Math.max(only.from, only.to - 2);
+      $('cut-done').hidden = true;
+      readCut();
+      return;
+    }
+    const clip = clips[selected];
+    if (!clip) return;
+    halt();
+    if (key === 'from') { clip.start = clamp(clip.start + dir / FPS, 0, clip.end - .1); position = startOf(selected); }
+    else { clip.end = clamp(clip.end + dir / FPS, clip.start + .1, clip.video.duration); position = startOf(selected) + length(clip) - .02; }
+    readTrim(); trimTool.layout(); trimTool.needle(key === 'from' ? clip.start : clip.end);
+    edited(); still();
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-n]');
+    if (!b || busy) return;
+    const [key, dir] = b.dataset.n.split(':');
+    nudge(key, +dir);
+  });
+  function moveClip(to) {
+    if (to < 0 || to >= clips.length) return;
+    halt();
+    clips.splice(to, 0, ...clips.splice(selected, 1));
+    selected = to; position = startOf(to);
+    edited(); panels(); still();
+  }
+  $('left').onclick = () => moveClip(selected - 1);
+  $('right').onclick = () => moveClip(selected + 1);
+  $('remove').onclick = () => {
+    halt();
+    const [clip] = clips.splice(selected, 1);
+    if (!clips.some(c => c.video === clip.video)) URL.revokeObjectURL(clip.video.src);
+    selected = clamp(selected, 0, clips.length - 1);
+    position = clips.length ? startOf(selected) : 0;
+    edited(); panels(); still();
+  };
+  $('split').onclick = () => {
+    const here = at(position);
+    if (!here || here.local < .1 || here.local > length(here.clip) - .1) { toast('Move the white line inside a video to split it there.'); return; }
+    halt();
+    const cut = here.clip.start + here.local, copy = { ...here.clip, start: cut, song: here.clip.song && { ...here.clip.song } };
+    here.clip.end = cut;
+    clips.splice(here.i + 1, 0, copy);
+    selected = here.i + 1; position = startOf(selected);
+    toast('Split in two. Each part can be trimmed, cropped and moved on its own.');
+    edited(); panels(); still();
+  };
+
+  /* crop: on the preview itself, also while it plays */
+  const targets = () => cropAll ? clips : [clips[selected]];
+  function setCrop(values) {
+    for (const c of targets()) Object.assign(c, values);
+    const clip = clips[selected];
+    $('zoom').value = clip.zoom;
+    $('zoom-val').textContent = `${clip.zoom.toFixed(2)}×`;
+    hideDone();
+    if (!playing) paint(at(position)?.clip);
+  }
+  seg('fit', v => setCrop({ fit: v }));
+  $('zoom').oninput = () => setCrop({ zoom: +$('zoom').value });
+  $('center').onclick = () => setCrop({ zoom: 1, x: .5, y: .5 });
+  $('crop-all').onchange = () => {
+    cropAll = $('crop-all').checked;
+    const c = clips[selected];
+    if (cropAll && c) setCrop({ zoom: c.zoom, x: c.x, y: c.y, fit: c.fit });
+  };
+  const touches = new Map();
+  let gesture = null;
+  function grab() {
+    const clip = clips[selected], pts = [...touches.values()].map(p => ({ ...p }));
+    gesture = { clip, x: clip.x, y: clip.y, zoom: clip.zoom, pts, dist: pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0 };
+  }
+  view.onpointerdown = e => {
+    if (busy || !clips.length) return;
+    const here = at(position);
+    if (here.i !== selected) { selected = here.i; drawLine(); }
+    if (tab !== 'crop') setTab('crop');
+    view.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    grab();
+    frame.classList.add('moving');
+  };
+  view.onpointermove = e => {
+    if (!touches.has(e.pointerId) || !gesture) return;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pts = [...touches.values()], clip = gesture.clip;
+    if (pts.length > 1 && gesture.dist) {
+      setCrop({ zoom: clamp(gesture.zoom * Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) / gesture.dist, 1, 4) });
+    } else if (pts.length === 1 && gesture.pts.length === 1 && clip.video.videoWidth) {
+      const { vw, vh, sw, sh, k } = geometry(clip), scale = view.width / view.getBoundingClientRect().width;
+      const dx = (pts[0].x - gesture.pts[0].x) * scale / k, dy = (pts[0].y - gesture.pts[0].y) * scale / k;
+      setCrop({ x: vw - sw > .5 ? clamp(gesture.x - dx / (vw - sw), 0, 1) : clip.x, y: vh - sh > .5 ? clamp(gesture.y - dy / (vh - sh), 0, 1) : clip.y });
+    }
+  };
+  view.onpointerup = view.onpointercancel = e => {
+    touches.delete(e.pointerId);
+    if (touches.size) grab();
+    else { gesture = null; frame.classList.remove('moving'); }
+  };
+  view.addEventListener('wheel', e => {
+    if (busy || !clips.length) return;
+    e.preventDefault();
+    if (tab !== 'crop') setTab('crop');
+    setCrop({ zoom: clamp(clips[selected].zoom * Math.exp(-e.deltaY * .002), 1, 4) });
+  }, { passive: false });
+  let gestureZoom = 1;                                        // Safari trackpad pinch on a Mac
+  view.addEventListener('gesturestart', e => { e.preventDefault(); gestureZoom = clips[selected]?.zoom ?? 1; });
+  view.addEventListener('gesturechange', e => { e.preventDefault(); if (clips.length && touches.size < 2) setCrop({ zoom: clamp(gestureZoom * e.scale, 1, 4) }); });
+
+  function shape() {
+    const [a, b] = shapeValue.split(':').map(Number), even = v => Math.round(v / 2) * 2;
+    [view.width, view.height] = a <= b ? [quality, even(quality * b / a)] : [even(quality * a / b), quality];
+    frame.style.aspectRatio = `${a} / ${b}`;
+    frame.style.width = `min(100%, calc(var(--vs-h) * ${a / b}))`;
+    hideDone(); still();
+  }
+  seg('shape', v => { shapeValue = v; shape(); });
+  seg('quality', v => { quality = +v; shape(); });
+
+  /* songs */
+  async function pickSong(input, use) {
+    const file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    toast('Reading the song…');
+    const buffer = await decodeFile(file);
+    if (!buffer) { toast('Could not read the sound in that file.'); return; }
+    toast('');
+    use({ name: file.name, buffer, at: 0, volume: 1 });
+    panels(); edited(); resync();
+  }
+  const mainTool = slotTool($('main-wave'), () => whole, () => total(), text => $('main-at').textContent = text);
+  const ownTool = slotTool($('own-wave'), () => clips[selected]?.song, () => length(clips[selected]), text => $('own-at').textContent = text);
+  $('main-file').onchange = e => pickSong(e.target, song => whole = song);
+  $('main-remove').onclick = () => { whole = null; panels(); edited(); resync(); };
+  $('main-vol').oninput = () => { whole.volume = +$('main-vol').value; hideDone(); };
+  $('main-vol').onchange = resync;
+  seg('clip-song', v => {
+    const clip = clips[selected];
+    clip.mode = v;
+    panels(); edited(); resync();
+    if (v === 'own' && !clip.song) $('own-file').click();
+  });
+  $('own-file').onchange = e => { const clip = clips[selected]; pickSong(e.target, song => { clip.song = song; clip.mode = 'own'; }); };
+  $('own-vol').oninput = () => { clips[selected].song.volume = +$('own-vol').value; hideDone(); };
+  $('own-vol').onchange = resync;
+
+  /* sound */
+  $('own-sound').oninput = () => { clips[selected].volume = +$('own-sound').value; $('own-sound-val').textContent = `${Math.round(clips[selected].volume * 100)}%`; hideDone(); };
+  $('own-sound').onchange = resync;
+  $('mute-all').onclick = () => { clips.forEach(c => c.volume = 0); panels(); edited(); resync(); toast('All videos muted. Only songs play.'); };
+  $('unmute-all').onclick = () => { clips.forEach(c => c.volume = 1); panels(); edited(); resync(); };
+  $('fade').onchange = () => { hideDone(); resync(); };
+
+  $('play').onclick = () => { if (playing) { halt(); still(); } else play(); };
+  document.addEventListener('keydown', e => {
+    if (root.hidden || e.code !== 'Space' || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    e.preventDefault();
+    if (root.dataset.mode === 'music') $('cut-play').click(); else $('play').click();
+  });
+
+  /* ---------- music only ---------- */
+  let hearing = null, hearRaf = 0;
+  function stopListen() {
+    if (!hearing) return;
+    try { hearing.node.stop(); } catch {}
+    hearing = null;
+    cancelAnimationFrame(hearRaf);
+    $('cut-play').innerHTML = ICON.play;
+  }
+  function listen(from) {
+    stopListen();
+    context().resume();
+    const c = context(), node = c.createBufferSource(), gain = c.createGain(), now = c.currentTime + .05, span = only.to - from;
+    node.buffer = only.buffer;
+    node.connect(gain); gain.connect(c.destination);
+    if ($('cut-fade').checked) {
+      const fade = Math.min(1, (only.to - only.from) / 2);
+      if (from <= only.from + .01) { gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(1, now + Math.min(.4, fade)); }
+      if (span > fade) { gain.gain.setValueAtTime(1, now + span - fade); gain.gain.linearRampToValueAtTime(0, now + span); }
+    }
+    node.start(now, from, span);
+    hearing = { node, now, from };
+    node.onended = () => { if (hearing?.node === node) { stopListen(); only.cursor = only.from; cutTool.needle(only.cursor); } };
+    $('cut-play').innerHTML = ICON.pause;
+    const tick = () => {
+      if (!hearing) return;
+      only.cursor = Math.min(only.to, hearing.from + Math.max(0, c.currentTime - hearing.now));
+      cutTool.needle(only.cursor);
+      hearRaf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  function readCut() {
+    $('cut-from').textContent = secs(only.from);
+    $('cut-to').textContent = secs(only.to);
+    $('cut-len').textContent = secs(only.to - only.from);
+    cutTool.layout(); cutTool.needle(only.cursor);
+  }
+  function drawCut() {
+    const c = only && sizeCanvas($('cut-wave'));
+    if (c) waveform(c.g, only.buffer, 2, 6, c.w - 4, c.h - 12, '#a991ff', 0, only.buffer.duration);
+  }
+  const cutTool = rangeTool($('cutter'), {
+    duration: () => only?.buffer.duration || 0,
+    from: () => only.from,
+    to: () => only.to,
+    change(which, t) {
+      if (which === 'from') { only.from = Math.min(t, only.to - .1); only.cursor = only.from; }
+      else if (which === 'to') { only.to = Math.max(t, only.from + .1); only.cursor = Math.max(only.from, only.to - 2); }
+      else only.cursor = clamp(t, only.from, only.to - .05);
+      if (which !== 'scrub') { stopListen(); $('cut-done').hidden = true; }
+      readCut();
+      if (which === 'to') cutTool.needle(only.to);
+    },
+    done(which) { if (which === 'scrub' || hearing || which === 'to') listen(only.cursor); }
+  });
+  async function openMusic(input) {
+    const file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    stopListen();
+    toast('Reading the music…');
+    const buffer = await decodeFile(file);
+    if (!buffer) { toast('Could not read the sound in that file.'); return; }
+    toast('');
+    only = { name: file.name, buffer, from: 0, to: buffer.duration, cursor: 0 };
+    $('cut-name').textContent = file.name;
+    $('cut-info').textContent = secs(buffer.duration);
+    $('cut-empty').hidden = true; $('cut-box').hidden = false; $('cut-done').hidden = true;
+    drawCut(); readCut();
+  }
+  $('cut-file').onchange = e => openMusic(e.target);
+  $('cut-change').onchange = e => openMusic(e.target);
+  $('cut-play').onclick = () => { if (!only) return; if (hearing) stopListen(); else listen(only.cursor >= only.to - .05 ? only.from : only.cursor); };
+  $('cut-fade').onchange = () => { $('cut-done').hidden = true; };
+  $('cut-use').onclick = () => {
+    whole = { name: only.name, buffer: only.buffer, at: only.from, volume: 1 };
+    stopListen();
+    setMode('video');
+    mark('mode', 'video');
+    setTab('song');
+    edited();
+    toast(clips.length ? 'Song added under your videos.' : 'Song ready. Now add videos.');
+  };
+  function wav(sound) {
+    const n = sound.length, channels = sound.numberOfChannels, data = new DataView(new ArrayBuffer(44 + n * channels * 2));
+    const text = (o, s) => [...s].forEach((c, i) => data.setUint8(o + i, c.charCodeAt(0)));
+    text(0, 'RIFF'); data.setUint32(4, 36 + n * channels * 2, true); text(8, 'WAVEfmt '); data.setUint32(16, 16, true);
+    data.setUint16(20, 1, true); data.setUint16(22, channels, true); data.setUint32(24, sound.sampleRate, true);
+    data.setUint32(28, sound.sampleRate * channels * 2, true); data.setUint16(32, channels * 2, true); data.setUint16(34, 16, true);
+    text(36, 'data'); data.setUint32(40, n * channels * 2, true);
+    const list = [...Array(channels)].map((_, c) => sound.getChannelData(c));
+    for (let i = 0, o = 44; i < n; i++) for (const d of list) { data.setInt16(o, clamp(d[i], -1, 1) * 32767, true); o += 2; }
+    return new Blob([data.buffer], { type: 'audio/wav' });
+  }
+  async function cutSound() {
+    const span = only.to - only.from, offline = new OfflineAudioContext(2, Math.ceil(span * RATE), RATE);
+    const node = offline.createBufferSource(), gain = offline.createGain();
+    node.buffer = only.buffer;
+    if ($('cut-fade').checked) {
+      const fade = Math.min(1, span / 2);
+      gain.gain.setValueAtTime(0, 0); gain.gain.linearRampToValueAtTime(1, Math.min(.4, fade));
+      gain.gain.setValueAtTime(1, span - fade); gain.gain.linearRampToValueAtTime(0, span);
+    }
+    node.connect(gain); gain.connect(offline.destination);
+    node.start(0, only.from);
+    return offline.startRendering();
+  }
+  $('cut-save').onclick = async () => {
+    stopListen();
+    $('cut-save').disabled = true; $('cut-done').hidden = true;
+    try {
+      const sound = await cutSound(), config = await audioConfig(['mp4a.40.2']);
+      let blob, ext;
+      if (config) {
+        const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), fastStart: 'in-memory', audio: { codec: 'aac', numberOfChannels: 2, sampleRate: RATE } });
+        await encodeSound(sound, config, muxer);
+        muxer.finalize();
+        blob = new Blob([muxer.target.buffer], { type: 'audio/mp4' }); ext = 'm4a';
+      } else { blob = wav(sound); ext = 'wav'; }
+      const name = only.name.replace(/\.[^.]+$/, '');
+      offer($('cut-link'), blob, `${name}-cut.${ext}`);
+      $('cut-link').textContent = `Save .${ext} · ${secs(sound.duration)}`;
+      $('cut-done').hidden = false;
+    } catch (error) { toast(`Could not cut the music: ${error.message}`); }
+    $('cut-save').disabled = false;
+  };
+
+  /* ---------- mode, back, layout ---------- */
+  function setMode(mode) {
+    halt(); stopListen();
+    root.dataset.mode = mode;
+    $('video').hidden = mode !== 'video';
+    $('music').hidden = mode !== 'music';
+    if (mode === 'music') { drawCut(); if (only) readCut(); } else { panels(); still(); }
+  }
+  seg('mode', setMode);
+  $('back').onclick = () => {
+    if (busy) return;
+    halt(); stopListen();
+    root.hidden = true;
+    document.getElementById('picker').hidden = false;
+    scrollTo(0, 0);
+  };
+  new ResizeObserver(() => { if (root.hidden) return; panels(); drawLine(); drawCut(); if (only) readCut(); }).observe(root);
+
+  $('play').innerHTML = ICON.play;
+  $('cut-play').innerHTML = ICON.play;
+  root.dataset.mode = 'video';
+  shape();
+  panels();
 })();
 </script>
 </body>
